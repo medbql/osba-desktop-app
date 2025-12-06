@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from './components/ui/button'
-import { ClosedCaption, X } from 'lucide-react'
+import { ArrowDown, ClosedCaption, X } from 'lucide-react'
 
-
+//Form Card components
 const AddPerson = ({ isOpen, onClose, children }) => {
 
   return isOpen ? createPortal(
@@ -19,6 +19,9 @@ const AddPerson = ({ isOpen, onClose, children }) => {
 }
 
 
+/*==============================================================================================*/
+/*=====================================Principal components=====================================*/
+/*==============================================================================================*/
 
 const App = () => {
   const [people, setPeople] = useState([])
@@ -47,6 +50,16 @@ const App = () => {
     setPeople(people.filter(person => person.id !== id))
   }
 
+  const openFile = async () => {
+    await window.api.open_dialog().then((res) => {
+      console.log(res)
+    }).catch(err)
+    {
+
+      console.log(err)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-emerald-900 to-slate-900 p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
@@ -58,11 +71,20 @@ const App = () => {
           <p className="text-emerald-200 text-lg">Ajoutez et gérez vos données personnelles</p>
         </div>
 
-        <Button onClick={() => setIsOpen(!isOpen)}
-          className="w-full mb-3 md:w-auto px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold rounded-xl hover:from-emerald-600 hover:to-teal-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
-          add
-        </Button>
 
+
+        <div className='w-full flex justify-between items-center'>
+          <Button onClick={() => setIsOpen(!isOpen)}
+            className="w-full mb-3 md:w-auto px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold rounded-xl hover:from-emerald-600 hover:to-teal-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+            add
+          </Button>
+          <Button onClick={openFile}
+            className="w-full mb-3 md:w-auto px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold rounded-xl hover:from-emerald-600 hover:to-teal-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+            <ArrowDown />import
+          </Button>
+
+
+        </div>
         <AddPerson isOpen={isOpen} onClose={() => setIsOpen(!isOpen)} >
           {/* Form Card */}
           < div className=" w-1/2 bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl p-6 md:p-8 mx-auto border border-white/20">
