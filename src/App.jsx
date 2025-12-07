@@ -51,13 +51,9 @@ const App = () => {
   }
 
   const openFile = async () => {
-    await window.api.open_dialog().then((res) => {
-      console.log(res)
-    }).catch(err)
-    {
-
-      console.log(err)
-    }
+    await window.API.open_dialog().then(async (res) => {
+      res.length && await window.API.import_data(res[0])
+    })
   }
 
   return (
