@@ -15,6 +15,24 @@ function createWindow() {
   win.loadURL('http://localhost:5173/')
 }
 
+const usersTable = async (_, type) => {
+  let response;
+  try {
+    switch (type) {
+      case 'All':
+        const data = await Personnes.All();
+        response = { data }
+        break;
+
+      default:
+        break;
+    }
+  } catch (error) {
+    response = error;
+  } finally {
+    return response;
+  }
+}
 
 const openDialog = async () => {
   const filePath = await dialog.showOpenDialog({ properties: ["openFile"] }).then(
@@ -56,6 +74,10 @@ app.whenReady().then(() => {
 
   //save the data in to dataBase from xlsx
   ipcMain.handle('import', saveData)
+
+  //handel request to users table
+  ipcMain.handle('users', usersTable)
+
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {

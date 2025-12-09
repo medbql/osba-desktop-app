@@ -6,7 +6,20 @@ class Table {
     this.db = new DB(path.join(__dirname, '../dataBase/Osba.db'), { readonly: false });
     this.table = table;
   }
+  //get all rows in table
+  async All() {
+    return new Promise((resolve, reject) => {
+      try {
+        const all_rows = this.db.prepare(`SELECT * FROM ${this.table}`).all();
+        resolve(all_rows)
+      } catch (error) {
+        reject(error)
+      }
 
+    })
+  }
+
+  //add data to table
   Insert(data) {
     console.log(this.table, '\n')
     console.log(data)
