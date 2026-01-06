@@ -3,21 +3,29 @@ import { useContext, createContext, useState, useEffect } from "react";
 
 const UsersContetx = createContext({
   users: null,
-  setUsers: () => { }
+  setUsers: () => { },
+  reload: null,
+  setReload: () => { }
 })
 
 export const UsersStore = ({ children }) => {
   const [users, setUsers] = useState([]);
+  const [reload, setReload] = useState(true);
+
   useEffect(() => {
-    (async () => {
-      const response = await window.API.usersApis('All');
-      setUsers(response.data)
-    })();
-  }, [])
+    if (reload) {
+      (async () => {
+        const response = await window.API.usersApis('All');
+        setUsers(response.UsersData)
+        setReload(!reload)
+      })();
+
+    }
+  }, [reload]);
 
 
   return (
-    <UsersContetx.Provider value={{ users, setUsers }} >
+    <UsersContetx.Provider value={{ users, setUsers, reload, setReload }} >
       {children}
     </UsersContetx.Provider>
   )

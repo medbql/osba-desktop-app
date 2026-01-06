@@ -19,8 +19,17 @@ class Table {
     })
   }
 
+  //get by id
+  async Row(id) {
+    try {
+      const data = this.db.prepare(`SELECT * FROM ${this.table} WHERE CIN = ?`).get(id);
+      return Promise.resolve({ status: 200, data: data });
+    } catch (err) {
+      return err;
+    }
+  }
   //add data to table
-  Insert(data) {
+  async Insert(data) {
     console.log(this.table, '\n')
     console.log(data)
     try {
@@ -34,13 +43,17 @@ class Table {
         })
         saveUsers();
       } else {
-        console.log('not')
+        const sql_query = this.db.prepare(`INSERT INTO ${this.table} (${Object.keys(data)})
+                                                 VALUES (${Object.keys(data).map(() => '?').toString()})`);
+        sql_query.run(Object.values(data));
+        return Promise.resolve({ status: 201 })
       }
     } catch (error) {
-      console.log(error)
+      throw new Error(error)
     }
   }
 }
+
 
 
 const Personnes = new Table('Personnes');
