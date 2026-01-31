@@ -1,9 +1,13 @@
 const DB = require('better-sqlite3');
 const path = require('path')
+const { app } = require('electron');
+
+const dbPath = app.isPackaged ? path.join(process.resourcesPath, 'electron/db/Osba.db')
+  : path.join(__dirname, '../db/Osba.db');
 
 class Table {
   constructor(table) {
-    this.db = new DB(path.join(__dirname, '../dataBase/Osba.db'), { readonly: false });
+    this.db = new DB(dbPath, { readonly: false });
     this.table = table;
   }
   //get all rows in table
@@ -30,8 +34,6 @@ class Table {
   }
   //add data to table
   async Insert(data) {
-    console.log(this.table, '\n')
-    console.log(data)
     try {
       if (data.length > 0) {
         const sql_query = this.db.prepare(`INSERT INTO ${this.table} (${Object.keys(data[0])})

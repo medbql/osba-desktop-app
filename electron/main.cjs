@@ -2,7 +2,6 @@ const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const path = require('node:path');
 const Excel = require('exceljs');
 const { Personnes } = require('./models/db.cjs');
-const { console } = require('node:inspector');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -13,7 +12,7 @@ function createWindow() {
     }
   })
 
-  win.loadURL('http://localhost:5173/')
+  win.loadFile('dist/index.html');
 }
 
 const usersTable = async (_, type, data) => {
