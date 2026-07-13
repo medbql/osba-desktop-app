@@ -15,8 +15,7 @@
     "preview": "vite preview",
     "electron": "electron .",
     "start": "npm-run-all --parallel dev electron",
-    "electron:build": "electron-builder",
-    "postinstall": "electron-builder install-app-deps"
+    "electron:build": "electron-builder --win --x64"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
@@ -49,7 +48,7 @@
   },
   "build": {
     "appId": "com.med.osbaApp",
-    "productName": "osbapp",
+    "productName": "osb",
     "directories": {
       "output": "dist_electron"
     },
